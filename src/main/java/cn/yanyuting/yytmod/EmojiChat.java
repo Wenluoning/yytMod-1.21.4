@@ -1,6 +1,7 @@
 package cn.yanyuting.yytmod;
 
 import cn.yanyuting.yytmod.mixin.ChatScreenAccessor;
+import cn.yanyuting.yytmod.mixin.ScreenInvoker;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
@@ -25,12 +26,11 @@ public final class EmojiChat {
     public static void init() {
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof ChatScreen chat) {
-                screen.addRenderableWidget(
-                        Button.builder(Component.literal("😀"), b ->
-                                        Minecraft.getInstance().setScreen(new EmojiScreen(chat)))
-                                .bounds(scaledWidth - 26, scaledHeight - 46, 20, 20)
-                                .build()
-                );
+                Button button = Button.builder(Component.literal("😀"), b ->
+                                Minecraft.getInstance().setScreen(new EmojiScreen(chat)))
+                        .bounds(scaledWidth - 26, scaledHeight - 46, 20, 20)
+                        .build();
+                ((ScreenInvoker) screen).callAddRenderableWidget(button);
             }
         });
     }
