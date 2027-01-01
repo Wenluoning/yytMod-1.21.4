@@ -14,6 +14,7 @@ public final class YytModClient implements ClientModInitializer {
     public void onInitializeClient() {
         AutoSprint.init();
         EmojiChat.init();
+        DamageNumbers.init();
 
         sidebarKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.yytmod.sidebar", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.yytmod"));
