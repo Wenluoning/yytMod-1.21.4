@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "cn.yanyuting.yytmod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ChatScreenAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}
